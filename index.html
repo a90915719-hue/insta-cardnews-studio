@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 CAPTAIN 인스타 쇼핑 카드뉴스 수익화 스튜디오</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --card: #141923;
+    --card2: #1c2331;
+    --border: #2a3346;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent2: #ef4444;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #111827 0%, #1e1b4b 50%, #31102f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .brand h1 { font-size: 20px; font-weight: 800; }
+  .brand p { font-size: 12px; color: #cbd5e1; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #e2e8f0;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.15); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .studio-grid { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fbbf24;
+  }
+
+  /* Form controls */
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+    margin-top: 10px;
+  }
+  label:first-child { margin-top: 0; }
+  input[type="text"], input[type="url"], input[type="number"], select, textarea {
+    width: 100%;
+    background: #0d111a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 70px; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Upload zone */
+  .dropzone {
+    border: 2px dashed #475569;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(245,158,11,0.04);
+    transition: all 0.2s;
+  }
+  .dropzone:hover, .dropzone.drag {
+    border-color: var(--accent);
+    background: rgba(245,158,11,0.1);
+  }
+  .thumb-list {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .thumb-item {
+    width: 68px;
+    height: 68px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--accent);
+  }
+  .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb-del {
+    position: absolute;
+    top: 2px; right: 2px;
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    color: #fff;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: linear-gradient(135deg, #f59e0b, #ef4444); width: 100%; padding: 13px; font-size: 15px; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-purple { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+  .btn-ghost { background: var(--card2); border: 1px solid var(--border); color: #e2e8f0; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+  /* Theme pills */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .theme-pill {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #0d111a;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .theme-pill.active {
+    border-color: var(--accent);
+    background: rgba(245,158,11,0.16);
+    color: #fde68a;
+  }
+
+  /* Preview Grid */
+  .canvas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 1300px) {
+    .canvas-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .slide-card {
+    background: #0d111a;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .slide-card canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    background: #111;
+  }
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  /* Copy Output Boxes */
+  .copy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .copy-grid { grid-template-columns: 1fr; }
+  }
+  .copy-box {
+    background: #0d111a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .copy-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #93c5fd;
+  }
+  .copy-box textarea {
+    min-height: 150px;
+    font-size: 13px;
+    line-height: 1.55;
+    background: #141923;
+  }
+
+  /* Affiliate Hub */
+  .aff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 980px) { .aff-grid { grid-template-columns: 1fr; } }
+  .aff-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .aff-rate {
+    display: inline-block;
+    background: rgba(16,185,129,0.18);
+    color: #34d399;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  /* Routine tracker */
+  .routine-slots {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 900px) { .routine-slots { grid-template-columns: repeat(2, 1fr); } }
+  .slot {
+    background: #0d111a;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .slot.done {
+    border-color: var(--green);
+    background: rgba(16,185,129,0.15);
+  }
+  .slot-num { font-size: 18px; font-weight: 900; }
+  .slot-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #10b981;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .sim-result {
+    background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(239,68,68,0.16));
+    border: 1px solid rgba(245,158,11,0.4);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .sim-big { font-size: 28px; font-weight: 900; color: #fbbf24; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+  th { color: var(--muted); font-weight: 700; }
+  .badge-ollama {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(16,185,129,0.15);
+    color: #34d399;
+    border: 1px solid rgba(16,185,129,0.35);
+  }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">CAPTAIN EXCLUSIVE</span>
+    <div>
+      <h1>💎 인스타 쇼핑 카드뉴스 수익화 스튜디오</h1>
+      <p>영상 편집 0초 · 클릭 3번 1080×1350 카드뉴스 + 스레드 + 자동 DM + 고수수료 제휴 올인원 (유지비 0원)</p>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('studio', this)">🎨 1. 카드뉴스 3클릭 제작</button>
+    <button class="tab-btn" onclick="switchTab('dm', this)">🤖 2. 자동DM · 고수수료 제휴허브</button>
+    <button class="tab-btn" onclick="switchTab('routine', this)">📅 3. 하루 7개 루틴 · 캠페인 장부</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: STUDIO ==================== -->
+  <div id="tab-studio" class="tab-panel active">
+    <div class="studio-grid">
+
+      <!-- Left Controls -->
+      <div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>① 상품 사진 넣기 (1~4장)</span>
+            <button class="btn btn-ghost btn-sm" onclick="loadSamplePreset()">⚡ 예시 자동채우기</button>
+          </div>
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div style="font-size:26px;">📸</div>
+            <div style="font-weight:800; margin-top:4px;">상품 사진 클릭 또는 드래그앤드롭</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">1장만 올려도 4장 카드뉴스 전체에 자동 적용됩니다</div>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
+          <div class="thumb-list" id="thumbList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>② 돈 되는 주제 & 핵심 정보</span>
+            <span class="badge-ollama" id="ollamaStatus">내장 AI 엔진 준비됨</span>
+          </div>
+
+          <label>수익화 카테고리 (고수수료 우선)</label>
+          <select id="category" onchange="applyCategoryHint()">
+            <option value="travel">✈️ 여행 특가 (트립닷컴 · 아고다 5~10% 고단가)</option>
+            <option value="living">🛋️ 육아 · 살림 · 인테리어 (오늘의집 소문내기 3~15%)</option>
+            <option value="beauty">💄 뷰티 · 패션 · 브랜드 (제휴 10~38% 초고수수료)</option>
+            <option value="food">🍔 먹방 · 식품 · 초특가 할인</option>
+            <option value="tech">📱 가전 · 디지털 · AI 꿀템</option>
+            <option value="local">🏪 캡틴 사업 홍보 (천안 맥가이버 · 여우머리 · 천명원)</option>
+          </select>
+
+          <label>상품명 / 핵심 타이틀</label>
+          <input type="text" id="prodName" value="부산-후쿠오카 왕복 항공권 특가" oninput="renderAll()">
+
+          <div class="row-2">
+            <div>
+              <label>충격 가격 / 혜택</label>
+              <input type="text" id="prodPrice" value="99,000원" oninput="renderAll()">
+            </div>
+            <div>
+              <label>마감 시간 / 긴급 배지</label>
+              <input type="text" id="deadline" value="오늘 밤 11시 마감" oninput="renderAll()">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label>자동 DM 댓글 키워드</label>
+              <input type="text" id="dmKeyword" value="후쿠오카" oninput="renderAll()">
+            </div>
+            <div>
+              <label>출처 / 브랜드명</label>
+              <input type="text" id="brandName" value="트립닷컴 단독" oninput="renderAll()">
+            </div>
+          </div>
+
+          <label>내 제휴 수익 링크 (자동 DM에 삽입됨)</label>
+          <input type="url" id="affLink" placeholder="https://kr.trip.com/... 또는 오늘의집/쿠팡 제휴링크" value="https://kr.trip.com/?allianceid=CAPTAIN">
+
+          <label>핵심 혜택 3가지 (줄바꿈으로 구분)</label>
+          <textarea id="benefits" oninput="renderAll()">유류할증료·공항세 포함 실결제가
+주말 출발 포함 선착순 한정 좌석
+링크 클릭 시 추가 할인쿠폰 자동 적용</textarea>
+
+          <label>카드뉴스 디자인 테마</label>
+          <div class="theme-grid">
+            <div class="theme-pill active" onclick="setTheme('red', this)">🔥 긴급특가 레드</div>
+            <div class="theme-pill" onclick="setTheme('gold', this)">👑 럭셔리 다크골드</div>
+            <div class="theme-pill" onclick="setTheme('white', this)">✨ 매거진 화이트</div>
+            <div class="theme-pill" onclick="setTheme('mint', this)">🌿 감성 에메랄드</div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" onclick="generateAllWithAI()">⚡ 클릭 한 번! 카드뉴스 + 인스타·스레드·DM 일괄 생성</button>
+            <div class="row-2">
+              <button class="btn btn-green" onclick="downloadAllSlides()">💾 4장 PNG 전체 저장</button>
+              <button class="btn btn-blue" onclick="saveCampaign()">📌 캠페인 장부에 저장</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Preview & Copy -->
+      <div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>🖼️ 1080×1350 (인스타 4:5 황금비율) 실시간 카드뉴스 4장 세트</span>
+            <span style="font-size:12px; color:#94a3b8; font-weight:400;">글자 수정 즉시 반영 · 바로 인스타 업로드 가능</span>
+          </div>
+
+          <div class="canvas-grid">
+            <div class="slide-card">
+              <div class="slide-header">
+                <span>1장 · 시선강탈 표지</span>
+                <button class="btn btn-ghost btn-sm" onclick="downloadSlide(0)">저장</button>
+              </div>
+              <canvas id="c0" width="1080" height="1350"></canvas>
+              <input type="text" id="s0_title" value="지나면 무조건 후회합니다" oninput="renderAll()" placeholder="1장 상단 후킹 문구">
+            </div>
+
+            <div class="slide-card">
+              <div class="slide-header">
+                <span>2장 · 핵심 혜택 3가지</span>
+                <button class="btn btn-ghost btn-sm" onclick="downloadSlide(1)">저장</button>
+              </div>
+              <canvas id="c1" width="1080" height="1350"></canvas>
+              <input type="text" id="s1_title" value="지금 바로 잡아야 하는 이유 3가지" oninput="renderAll()" placeholder="2장 소제목">
+            </div>
+
+            <div class="slide-card">
+              <div class="slide-header">
+                <span>3장 · 마감 임박 비교</span>
+                <button class="btn btn-ghost btn-sm" onclick="downloadSlide(2)">저장</button>
+              </div>
+              <canvas id="c2" width="1080" height="1350"></canvas>
+              <input type="text" id="s2_title" value="마감 지나면 정상가로 바로 복귀!" oninput="renderAll()" placeholder="3장 강조 문구">
+            </div>
+
+            <div class="slide-card">
+              <div class="slide-header">
+                <span>4장 · 댓글 폭발 CTA</span>
+                <button class="btn btn-ghost btn-sm" onclick="downloadSlide(3)">저장</button>
+              </div>
+              <canvas id="c3" width="1080" height="1350"></canvas>
+              <input type="text" id="s3_title" value="최저가 비밀 링크 바로 받기" oninput="renderAll()" placeholder="4장 CTA 문구">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>✍️ AI 자동 생성 카피 · 스레드 · 자동 DM 4종 세트 (원클릭 복사)</span>
+            <button class="btn btn-purple btn-sm" onclick="generateCopyWithOllama()">🤖 로컬 Ollama AI로 고급 재작성 (무료)</button>
+          </div>
+          <div class="copy-grid">
+            <div class="copy-box">
+              <div class="copy-box-head">
+                <span>📸 인스타그램 본문 + 해시태그</span>
+                <button class="btn btn-ghost btn-sm" onclick="copyText('outInsta')">복사</button>
+              </div>
+              <textarea id="outInsta"></textarea>
+            </div>
+            <div class="copy-box">
+              <div class="copy-box-head">
+                <span>🧵 스레드(Threads) 바이럴 글</span>
+                <button class="btn btn-ghost btn-sm" onclick="copyText('outThreads')">복사</button>
+              </div>
+              <textarea id="outThreads"></textarea>
+            </div>
+            <div class="copy-box">
+              <div class="copy-box-head">
+                <span>🤖 자동 DM 발송 메시지 (텀플로우/매니챗 복붙)</span>
+                <button class="btn btn-ghost btn-sm" onclick="copyText('outDM')">복사</button>
+              </div>
+              <textarea id="outDM"></textarea>
+            </div>
+            <div class="copy-box">
+              <div class="copy-box-head">
+                <span>💬 댓글 자동 대댓글 3종 (알고리즘 폭증용)</span>
+                <button class="btn btn-ghost btn-sm" onclick="copyText('outReply')">복사</button>
+              </div>
+              <textarea id="outReply"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: DM & AFFILIATE HUB ==================== -->
+  <div id="tab-dm" class="tab-panel">
+    <div class="panel">
+      <div class="panel-title"><span>💰 영상 핵심: 쿠팡(3%)보다 최대 10배 높은 고수수료 제휴 플랫폼 6선</span></div>
+      <div class="aff-grid">
+        <div class="aff-card">
+          <div>
+            <span class="aff-rate">수수료 5% ~ 7% (고단가)</span>
+            <h3 style="margin-top:8px;">✈️ 트립닷컴 어필리에이트</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">항공권·호텔·투어 100만원 결제 시 건당 5만원 수익! 댓글 8,000개 터진 영상 대표 사례.</p>
+          </div>
+          <a href="https://www.trip.com/partners/" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">트립닷컴 파트너스 바로가기 ↗</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="aff-rate">수수료 5% ~ 7%</span>
+            <h3 style="margin-top:8px;">🏨 아고다 파트너스</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">일본·동남아 숙소 특가 카드뉴스와 최강 궁합. 숙박 단가가 커서 전환당 수익이 매우 높음.</p>
+          </div>
+          <a href="https://partners.agoda.com/" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">아고다 파트너스 바로가기 ↗</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="aff-rate">수수료 3% ~ 15%</span>
+            <h3 style="margin-top:8px;">🛋️ 오늘의집 소문내기</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">영상에서 직접 시연한 소파(48만원)·살림·인테리어 꿀템. URL 복사→링크 생성 5초 끝.</p>
+          </div>
+          <a href="https://ohou.se/" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">오늘의집 바로가기 ↗</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="aff-rate">수수료 최대 28% ~ 38%</span>
+            <h3 style="margin-top:8px;">🛍️ 링크프라이스 / 애드픽</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">신세계·하이마트·크록스·패션·뷰티·금융 등 브랜드 제휴 총집합. 쿠팡 대비 최대 10배 수수료.</p>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <a href="https://www.linkprice.com/" target="_blank" class="btn btn-green btn-sm" style="text-decoration:none; flex:1;">링크프라이스 ↗</a>
+            <a href="https://www.adpick.co.kr/" target="_blank" class="btn btn-green btn-sm" style="text-decoration:none; flex:1;">애드픽 ↗</a>
+          </div>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="aff-rate">수수료 3% (전환율 최강)</span>
+            <h3 style="margin-top:8px;">📦 쿠팡 파트너스</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">클릭 후 24시간 내 다른 물건을 사도 수익 인정! 생활필수품·육아·먹방 카드뉴스 기본 수익원.</p>
+          </div>
+          <a href="https://partners.coupang.com/" target="_blank" class="btn btn-ghost btn-sm" style="text-decoration:none;">쿠팡 파트너스 바로가기 ↗</a>
+        </div>
+        <div class="aff-card">
+          <div>
+            <span class="aff-rate">수익률 100% (캡틴 직영)</span>
+            <h3 style="margin-top:8px;">👑 캡틴 자체 사업 연동</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">천안 맥가이버 시공, 여우머리 헤어샵, 천명원 사주성지 예약 링크를 자동 DM으로 바로 연결!</p>
+          </div>
+          <button class="btn btn-purple btn-sm" onclick="switchTab('studio', document.querySelectorAll('.tab-btn')[0]); document.getElementById('category').value='local'; applyCategoryHint();">자체 사업 모드로 전환</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-grid">
+      <div class="panel">
+        <div class="panel-title"><span>🤖 자동 DM 3분 세팅 가이드 (무료/저비용 툴 연결)</span></div>
+        <ol style="padding-left:18px; font-size:14px; color:#cbd5e1; display:flex; flex-direction:column; gap:10px;">
+          <li><strong>인스타그램 프로페셔널(크리에이터/비즈니스) 계정 전환</strong> (무료, 설정에서 10초 완료)</li>
+          <li><strong>자동 DM 툴 선택 연동</strong>:
+            <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://manychat.com/" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">ManyChat (무료 플랜 1,000명) ↗</a>
+              <a href="https://www.tumflow.com/" target="_blank" class="btn btn-purple btn-sm" style="text-decoration:none;">텀플로우 (영상 소개 툴) ↗</a>
+            </div>
+          </li>
+          <li><strong>방금 올린 카드뉴스 게시물 선택</strong> → 트리거 키워드에 <code>[1번 탭에서 정한 키워드]</code> 입력</li>
+          <li><strong>1번 탭에서 자동 생성된 [자동 DM 메시지] + [대댓글 3종] 그대로 복붙</strong> 후 활성화!</li>
+          <li><strong>완료!</strong> 이제 사람들이 댓글만 달면 24시간 자동으로 내 제휴 링크가 DM으로 발송됩니다.</li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🧮 카드뉴스 수익 시뮬레이터</span></div>
+        <div class="row-2">
+          <div>
+            <label>게시물 댓글 수 (DM 발송 수)</label>
+            <input type="number" id="simComments" value="500" oninput="calcSim()">
+          </div>
+          <div>
+            <label>구매 전환율 (%)</label>
+            <input type="number" id="simConv" value="8" step="0.5" oninput="calcSim()">
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>평균 상품 결제 단가 (원)</label>
+            <input type="number" id="simPrice" value="250000" step="10000" oninput="calcSim()">
+          </div>
+          <div>
+            <label>제휴 수수료율 (%)</label>
+            <input type="number" id="simRate" value="5" step="0.5" oninput="calcSim()">
+          </div>
+        </div>
+        <div class="sim-result">
+          <div style="font-size:13px; color:#cbd5e1;">이 카드뉴스 1개당 예상 순수익</div>
+          <div class="sim-big" id="simOnePost">500,000원</div>
+          <div style="font-size:13px; color:#fde68a; margin-top:4px;" id="simMonthly">하루 7개 중 1개만 터져도 월 약 15,000,000원 구조</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: ROUTINE & LOG ==================== -->
+  <div id="tab-routine" class="tab-panel">
+    <div class="panel">
+      <div class="panel-title">
+        <span>📅 오늘의 "하루 7개 · 30분" 수익화 루틴 체크리스트</span>
+        <button class="btn btn-ghost btn-sm" onclick="resetRoutine()">오늘 기록 초기화</button>
+      </div>
+      <p style="font-size:13px; color:#94a3b8;">영상 핵심 공식: 하루에 카드뉴스 7개(1개당 3~4분, 총 25~30분)를 꾸준히 올리면 알고리즘에 걸리는 대박 게시물이 터집니다.</p>
+      <div class="routine-slots" id="routineSlots"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>📒 저장된 캠페인 & 자동 DM 키워드 장부</span>
+        <span style="font-size:12px; color:#94a3b8;">브라우저에 영구 저장됨</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>날짜</th>
+            <th>카테고리</th>
+            <th>상품/캠페인명</th>
+            <th>가격/혜택</th>
+            <th>DM 키워드</th>
+            <th>제휴 링크</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody id="campaignTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">복사되었습니다!</div>
+
+<script>
+const THEMES = {
+  red:   { bg1: '#1a0606', bg2: '#3b0a0a', accent: '#ef4444', badge: '#fbbf24', badgeText: '#111827', text: '#ffffff', sub: '#fecaca', cardBg: 'rgba(15, 5, 5, 0.82)' },
+  gold:  { bg1: '#0c0f17', bg2: '#1f2433', accent: '#f59e0b', badge: '#f59e0b', badgeText: '#0b0e14', text: '#ffffff', sub: '#fde68a', cardBg: 'rgba(11, 14, 20, 0.85)' },
+  white: { bg1: '#f8fafc', bg2: '#e2e8f0', accent: '#0f172a', badge: '#ef4444', badgeText: '#ffffff', text: '#0f172a', sub: '#334155', cardBg: 'rgba(255, 255, 255, 0.92)' },
+  mint:  { bg1: '#042f2e', bg2: '#0f3d3e', accent: '#10b981', badge: '#34d399', badgeText: '#022c22', text: '#ffffff', sub: '#a7f3d0', cardBg: 'rgba(4, 47, 46, 0.84)' }
+};
+
+let currentTheme = 'red';
+let uploadedImages = [];
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function setTheme(name, el) {
+  currentTheme = name;
+  document.querySelectorAll('.theme-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+}
+
+// Drag & Drop
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('drag');
+  handleFiles(e.dataTransfer.files);
+});
+
+function handleFiles(files) {
+  Array.from(files).slice(0, 4).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        if (uploadedImages.length >= 4) uploadedImages.shift();
+        uploadedImages.push({ src: ev.target.result, img });
+        renderThumbs();
+        renderAll();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderThumbs() {
+  const el = document.getElementById('thumbList');
+  el.innerHTML = uploadedImages.map((item, idx) => `
+    <div class="thumb-item">
+      <img src="${item.src}">
+      <button class="thumb-del" onclick="removeImg(${idx})">×</button>
+    </div>
+  `).join('');
+}
+
+function removeImg(idx) {
+  uploadedImages.splice(idx, 1);
+  renderThumbs();
+  renderAll();
+}
+
+function applyCategoryHint() {
+  const cat = document.getElementById('category').value;
+  const presets = {
+    travel: { name: '부산-후쿠오카 왕복 항공권 특가', price: '99,000원', deadline: '오늘 밤 11시 마감', kw: '후쿠오카', brand: '트립닷컴 단독', ben: '유류할증료·공항세 포함 실결제가\n주말 출발 포함 선착순 한정 좌석\n링크 클릭 시 추가 할인쿠폰 자동 적용' },
+    living: { name: '호텔급 패브릭 모듈 소파 특가', price: '489,000원', deadline: '선착순 100명 한정', kw: '소파', brand: '오늘의집 특가', ben: '생활방수 아쿠아텍스 고급 원단\n무료배송 + 사다리차 지원 혜택\n지금만 42% 역대급 브랜드 할인' },
+    beauty: { name: '올리브영 1위 물광 콜라겐 앰플 1+1', price: '24,900원', deadline: '24시간 타임특가', kw: '앰플', brand: '공식몰 단독', ben: '본품 1개 가격에 1개 더 증정\n피부과 저자극 테스트 완료\n링크 접속 시 무료배송 쿠폰 지급' },
+    food:   { name: '국내산 1등급 한돈 삼겹살 1kg 특가', price: '15,900원', deadline: '오늘 오후 6시 마감', kw: '삼겹살', brand: '산지직송 특가', ben: '당일 도축 신선 냉장 직배송\n마트 대비 40% 이상 초저가\n2팩 구매 시 무료배송 혜택' },
+    tech:   { name: '가성비 끝판왕 로봇청소기 역대급 할인', price: '399,000원', deadline: '재고 소진 시 종료', kw: '로봇청소기', brand: '하이마트 단독', ben: '물걸레 자동세척 + 열풍건조 탑재\n카드 즉시할인 + 사은품 증정\n국내 정식 A/S 2년 무상 보증' },
+    local:  { name: '천안 맥가이버 집수리·누수·설비 당일출동', price: '무료 견적 상담', deadline: '오늘 예약 시 할인', kw: '맥가이버', brand: '천안 맥가이버', ben: '25년 경력 마스터 직접 책임 시공\n사진 한 장이면 1분 내 정확한 견적\n시공 후 철저한 사후 A/S 보장' }
+  };
+  const p = presets[cat];
+  if (!p) return;
+  document.getElementById('prodName').value = p.name;
+  document.getElementById('prodPrice').value = p.price;
+  document.getElementById('deadline').value = p.deadline;
+  document.getElementById('dmKeyword').value = p.kw;
+  document.getElementById('brandName').value = p.brand;
+  document.getElementById('benefits').value = p.ben;
+  renderAll();
+  generateCopyLocal();
+}
+
+function loadSamplePreset() {
+  applyCategoryHint();
+  showToast('예시 데이터와 카피가 자동 세팅되었습니다!');
+}
+
+// Canvas helper: draw rounded rect
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// Canvas helper: wrap text
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, align = 'center') {
+  ctx.textAlign = align;
+  const words = text.split(' ');
+  let line = '';
+  let lines = [];
+  for (let n = 0; n < words.length; n++) {
+    const testLine = line + (line ? ' ' : '') + words[n];
+    if (ctx.measureText(testLine).width > maxWidth && line) {
+      lines.push(line);
+      line = words[n];
+    } else {
+      line = testLine;
+    }
+  }
+  if (line) lines.push(line);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+  return lines.length;
+}
+
+function drawCoverImage(ctx, img, w, h, alpha = 1.0) {
+  if (!img) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const scale = Math.max(w / img.width, h / img.height);
+  const nw = img.width * scale;
+  const nh = img.height * scale;
+  ctx.drawImage(img, (w - nw) / 2, (h - nh) / 2, nw, nh);
+  ctx.restore();
+}
+
+function getSlideImage(idx) {
+  if (uploadedImages.length === 0) return null;
+  return uploadedImages[idx % uploadedImages.length].img;
+}
+
+function drawBaseBg(ctx, th, img, darken = 0.55) {
+  const W = 1080, H = 1350;
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, th.bg1);
+  grad.addColorStop(1, th.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  if (img) {
+    drawCoverImage(ctx, img, W, H, 1.0);
+    const ov = ctx.createLinearGradient(0, 0, 0, H);
+    if (currentTheme === 'white') {
+      ov.addColorStop(0, 'rgba(255,255,255,0.72)');
+      ov.addColorStop(0.45, 'rgba(255,255,255,0.30)');
+      ov.addColorStop(1, 'rgba(255,255,255,0.92)');
+    } else {
+      ov.addColorStop(0, `rgba(0,0,0,${darken + 0.15})`);
+      ov.addColorStop(0.45, `rgba(0,0,0,${darken - 0.15})`);
+      ov.addColorStop(1, `rgba(0,0,0,${Math.min(0.92, darken + 0.35)})`);
+    }
+    ctx.fillStyle = ov;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    // Decorative pattern when no image uploaded
+    ctx.save();
+    ctx.globalAlpha = 0.12;
+    ctx.fillStyle = th.accent;
+    ctx.beginPath(); ctx.arc(900, 260, 320, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(160, 1120, 260, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawFooter(ctx, th, pageNum, brand) {
+  ctx.save();
+  ctx.font = '700 30px "Malgun Gothic", sans-serif';
+  ctx.fillStyle = currentTheme === 'white' ? '#475569' : 'rgba(255,255,255,0.75)';
+  ctx.textAlign = 'left';
+  ctx.fillText(`@${brand || 'CAPTAIN_DEAL'}`, 64, 1295);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${pageNum} / 4  →`, 1016, 1295);
+  ctx.restore();
+}
+
+function renderAll() {
+  const th = THEMES[currentTheme];
+  const prodName = document.getElementById('prodName').value || '상품명 입력';
+  const prodPrice = document.getElementById('prodPrice').value || '특가';
+  const deadline = document.getElementById('deadline').value || '한정 특가';
+  const kw = document.getElementById('dmKeyword').value || '링크';
+  const brand = document.getElementById('brandName').value || '단독 특가';
+  const benefits = (document.getElementById('benefits').value || '').split('\n').filter(Boolean).slice(0, 3);
+
+  const s0 = document.getElementById('s0_title').value;
+  const s1 = document.getElementById('s1_title').value;
+  const s2 = document.getElementById('s2_title').value;
+  const s3 = document.getElementById('s3_title').value;
+
+  // --- SLIDE 0: HOOK COVER ---
+  {
+    const ctx = document.getElementById('c0').getContext('2d');
+    drawBaseBg(ctx, th, getSlideImage(0), 0.45);
+
+    // Top urgent badge
+    ctx.save();
+    roundRect(ctx, 210, 88, 660, 84, 42);
+    ctx.fillStyle = th.badge;
+    ctx.fill();
+    ctx.font = '900 40px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.badgeText;
+    ctx.textAlign = 'center';
+    ctx.fillText(`🔥 ${deadline}`, 540, 144);
+    ctx.restore();
+
+    // Sub hook
+    ctx.font = '800 46px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.sub;
+    drawWrappedText(ctx, s0, 540, 260, 920, 62);
+
+    // Bottom info card
+    roundRect(ctx, 64, 820, 952, 410, 36);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = th.accent;
+    ctx.stroke();
+
+    ctx.font = '900 62px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.text;
+    drawWrappedText(ctx, prodName, 540, 925, 860, 76);
+
+    // Price highlight pill
+    roundRect(ctx, 180, 1085, 720, 108, 24);
+    ctx.fillStyle = th.accent;
+    ctx.fill();
+    ctx.font = '900 66px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(prodPrice, 540, 1162);
+
+    drawFooter(ctx, th, 1, brand);
+  }
+
+  // --- SLIDE 1: 3 BENEFITS ---
+  {
+    const ctx = document.getElementById('c1').getContext('2d');
+    drawBaseBg(ctx, th, getSlideImage(1), 0.68);
+
+    ctx.font = '900 36px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.badge;
+    ctx.textAlign = 'center';
+    ctx.fillText(`CHECK POINT · ${brand}`, 540, 130);
+
+    ctx.font = '900 58px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.text;
+    drawWrappedText(ctx, s1, 540, 225, 920, 74);
+
+    benefits.forEach((b, i) => {
+      const y = 390 + i * 255;
+      roundRect(ctx, 74, y, 932, 215, 28);
+      ctx.fillStyle = th.cardBg;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = th.accent;
+      ctx.stroke();
+
+      // Number circle
+      ctx.beginPath();
+      ctx.arc(165, y + 107, 46, 0, Math.PI * 2);
+      ctx.fillStyle = th.accent;
+      ctx.fill();
+      ctx.font = '900 44px "Malgun Gothic", sans-serif';
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.fillText(`0${i + 1}`, 165, y + 123);
+
+      ctx.font = '800 42px "Malgun Gothic", sans-serif';
+      ctx.fillStyle = th.text;
+      drawWrappedText(ctx, b, 245, y + 98, 720, 56, 'left');
+    });
+
+    drawFooter(ctx, th, 2, brand);
+  }
+
+  // --- SLIDE 2: URGENCY ---
+  {
+    const ctx = document.getElementById('c2').getContext('2d');
+    drawBaseBg(ctx, th, getSlideImage(2), 0.58);
+
+    roundRect(ctx, 90, 220, 900, 860, 42);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = th.badge;
+    ctx.stroke();
+
+    ctx.font = '900 44px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.badge;
+    ctx.textAlign = 'center';
+    ctx.fillText('⏰ 놓치면 끝나는 한정 조건', 540, 340);
+
+    ctx.font = '900 66px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.text;
+    drawWrappedText(ctx, s2, 540, 465, 780, 86);
+
+    // Big divider box
+    roundRect(ctx, 160, 660, 760, 210, 26);
+    ctx.fillStyle = th.accent;
+    ctx.fill();
+    ctx.font = '800 38px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText(deadline, 540, 735);
+    ctx.font = '900 72px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(prodPrice, 540, 828);
+
+    ctx.font = '700 38px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.sub;
+    ctx.fillText('저장해두고 지금 바로 확인하세요 👇', 540, 985);
+
+    drawFooter(ctx, th, 3, brand);
+  }
+
+  // --- SLIDE 3: COMMENT DM CTA ---
+  {
+    const ctx = document.getElementById('c3').getContext('2d');
+    drawBaseBg(ctx, th, getSlideImage(3), 0.72);
+
+    ctx.font = '900 56px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.sub;
+    ctx.textAlign = 'center';
+    ctx.fillText(s3, 540, 220);
+
+    // Big speech bubble box
+    roundRect(ctx, 84, 300, 912, 590, 44);
+    ctx.fillStyle = th.cardBg;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = th.badge;
+    ctx.stroke();
+
+    ctx.font = '800 46px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.text;
+    ctx.fillText('댓글에 아래 단어만 남기면', 540, 425);
+
+    // Keyword highlight
+    roundRect(ctx, 210, 480, 660, 155, 30);
+    ctx.fillStyle = th.badge;
+    ctx.fill();
+    ctx.font = '900 80px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.badgeText;
+    ctx.fillText(`"${kw}"`, 540, 585);
+
+    ctx.font = '900 48px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = th.text;
+    drawWrappedText(ctx, '최저가 구매 링크를\nDM으로 1초 만에 바로 보내드려요!', 540, 730, 800, 68);
+
+    // Follow reminder
+    roundRect(ctx, 160, 960, 760, 120, 60);
+    ctx.fillStyle = th.accent;
+    ctx.fill();
+    ctx.font = '900 40px "Malgun Gothic", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('❤️ 팔로우 + 저장 해두면 놓치지 않아요!', 540, 1034);
+
+    drawFooter(ctx, th, 4, brand);
+  }
+}
+
+function generateCopyLocal() {
+  const prodName = document.getElementById('prodName').value;
+  const prodPrice = document.getElementById('prodPrice').value;
+  const deadline = document.getElementById('deadline').value;
+  const kw = document.getElementById('dmKeyword').value;
+  const brand = document.getElementById('brandName').value;
+  const affLink = document.getElementById('affLink').value || '[여기에 내 제휴링크 삽입]';
+  const benefits = (document.getElementById('benefits').value || '').split('\n').filter(Boolean);
+
+  document.getElementById('outInsta').value =
+`🚨 ${deadline}! 이거 안 보면 진짜 손해입니다.
+
+[${brand}] ${prodName}
+👉 지금 역대급 특가: ${prodPrice}
+
+✅ 왜 지금 잡아야 할까요?
+${benefits.map(b => '• ' + b).join('\n')}
+
+⏳ 마감 시간 지나면 바로 정상가로 돌아갑니다!
+댓글에 "${kw}" 라고 남겨주시면
+최저가 비밀 링크를 DM으로 바로 쏴드릴게요! 📩
+
+(팔로우 후 댓글 달아주시면 DM 누락 없이 1초 만에 도착합니다 ❤️)
+
+#${kw} #${kw}특가 #특가정보 #꿀템추천 #할인정보 #최저가 #가성비꿀템 #생활꿀팁 #쇼핑정보 #인스타공구`;
+
+  document.getElementById('outThreads').value =
+`솔직히 이거 혼자 알기 아까워서 풀어요 ㄷㄷ
+${brand}에서 ${prodName} 지금 ${prodPrice}에 풀렸습니다 (${deadline}).
+
+${benefits[0] ? '✔️ ' + benefits[0] : ''}
+${benefits[1] ? '✔️ ' + benefits[1] : ''}
+
+필요하신 분 댓글에 "${kw}" 남겨주시면 바로 링크 드릴게요! (저장 필수)`;
+
+  document.getElementById('outDM').value =
+`안녕하세요! 요청하신 [${prodName}] 최저가 링크 바로 보내드립니다 🎁
+
+🔥 현재 특가: ${prodPrice} (${deadline})
+👇 아래 링크 눌러서 바로 확인하세요!
+${affLink}
+
+* 재고 소진 시 조기 마감될 수 있습니다.
+* 이 포스팅은 제휴 마케팅 활동의 일환으로 일정 수수료를 제공받을 수 있습니다.`;
+
+  document.getElementById('outReply').value =
+`1) DM으로 최저가 링크 바로 보내드렸어요! 메시지함(요청함) 확인해주세요 📩
+2) 방금 DM 발송 완료했습니다! 마감 전에 꼭 확인해보세요 🔥
+3) 링크 쏴드렸습니다 🎁 혹시 안 오셨다면 팔로우 후 다시 댓글 남겨주세요!`;
+}
+
+function generateAllWithAI() {
+  renderAll();
+  generateCopyLocal();
+  showToast('카드뉴스 4장 + 인스타·스레드·DM 세팅 완료!');
+}
+
+async function generateCopyWithOllama() {
+  const statusEl = document.getElementById('ollamaStatus');
+  statusEl.textContent = 'Ollama AI 작성 중...';
+  const prodName = document.getElementById('prodName').value;
+  const prodPrice = document.getElementById('prodPrice').value;
+  const deadline = document.getElementById('deadline').value;
+  const kw = document.getElementById('dmKeyword').value;
+  const benefits = document.getElementById('benefits').value;
+
+  const prompt = `당신은 인스타그램 쇼핑 카드뉴스로 월 1천만원을 버는 한국 최고 카피라이터입니다.
+상품: ${prodName}
+가격: ${prodPrice}
+마감: ${deadline}
+댓글 키워드: ${kw}
+혜택: ${benefits}
+
+아래 형식으로만 짧고 강력하게 클릭과 댓글을 부르는 한국어 문구를 작성하세요.
+[표지후킹] (12자 이내)
+[인스타본문] (이모지 포함 6줄 + 해시태그 8개, 댓글에 "${kw}" 남기면 DM 발송 유도)
+[스레드글] (친근한 반말/존댓말 바이럴 3줄)`;
+
+  try {
+    const res = await fetch('http://localhost:11434/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'qwen2.5:3b', prompt, stream: false })
+    });
+    if (!res.ok) throw new Error('Ollama 응답 없음');
+    const data = await res.json();
+    const txt = data.response || '';
+    const mHook = txt.match(/\[표지후킹\]\s*(.+)/);
+    const mInsta = txt.match(/\[인스타본문\]([\s\S]*?)\[스레드글\]/);
+    const mThreads = txt.match(/\[스레드글\]([\s\S]*)/);
+
+    if (mHook) document.getElementById('s0_title').value = mHook[1].trim().replace(/^["']|["']$/g, '');
+    if (mInsta) document.getElementById('outInsta').value = mInsta[1].trim();
+    if (mThreads) document.getElementById('outThreads').value = mThreads[1].trim();
+    renderAll();
+    statusEl.textContent = 'Ollama(qwen2.5:3b) 연동 완료';
+    showToast('로컬 무료 AI(Ollama)로 카피를 업그레이드했습니다!');
+  } catch (e) {
+    statusEl.textContent = '내장 고속 엔진 모드';
+    generateCopyLocal();
+    showToast('Ollama 미실행 상태 → 내장 고전환 카피 엔진으로 즉시 생성했습니다!');
+  }
+}
+
+function downloadSlide(idx) {
+  const c = document.getElementById('c' + idx);
+  const kw = document.getElementById('dmKeyword').value || 'card';
+  const link = document.createElement('a');
+  link.download = `captain_card_${kw}_${idx + 1}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function downloadAllSlides() {
+  [0, 1, 2, 3].forEach((i, delayIdx) => {
+    setTimeout(() => downloadSlide(i), delayIdx * 350);
+  });
+  showToast('1080×1350 고화질 카드뉴스 4장 다운로드 시작!');
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  el.select();
+  navigator.clipboard.writeText(el.value);
+  showToast('클립보드에 복사되었습니다!');
+}
+
+// Simulator
+function calcSim() {
+  const c = Number(document.getElementById('simComments').value) || 0;
+  const conv = (Number(document.getElementById('simConv').value) || 0) / 100;
+  const price = Number(document.getElementById('simPrice').value) || 0;
+  const rate = (Number(document.getElementById('simRate').value) || 0) / 100;
+  const one = Math.round(c * conv * price * rate);
+  document.getElementById('simOnePost').textContent = one.toLocaleString() + '원';
+  document.getElementById('simMonthly').textContent = `하루 7개 중 1개만 터져도 월 약 ${(one * 30).toLocaleString()}원 수익 구조`;
+}
+
+// Routine 7 slots
+function loadRoutine() {
+  const today = new Date().toISOString().slice(0, 10);
+  const key = 'captain_routine_' + today;
+  const saved = JSON.parse(localStorage.getItem(key) || '[false,false,false,false,false,false,false]');
+  const container = document.getElementById('routineSlots');
+  const times = ['오전 1호', '오전 2호', '점심 3호', '오후 4호', '퇴근 5호', '저녁 6호', '밤 7호'];
+  container.innerHTML = saved.map((done, i) => `
+    <div class="slot ${done ? 'done' : ''}" onclick="toggleSlot(${i})">
+      <div class="slot-num">${done ? '✅' : (i + 1) + '번'}</div>
+      <div class="slot-label">${times[i]}</div>
+    </div>
+  `).join('');
+}
+
+function toggleSlot(i) {
+  const today = new Date().toISOString().slice(0, 10);
+  const key = 'captain_routine_' + today;
+  const saved = JSON.parse(localStorage.getItem(key) || '[false,false,false,false,false,false,false]');
+  saved[i] = !saved[i];
+  localStorage.setItem(key, JSON.stringify(saved));
+  loadRoutine();
+}
+
+function resetRoutine() {
+  const today = new Date().toISOString().slice(0, 10);
+  localStorage.removeItem('captain_routine_' + today);
+  loadRoutine();
+  showToast('오늘 체크리스트를 초기화했습니다.');
+}
+
+// Campaign Log
+function saveCampaign() {
+  const list = JSON.parse(localStorage.getItem('captain_campaigns') || '[]');
+  list.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleDateString('ko-KR'),
+    cat: document.getElementById('category').selectedOptions[0].text.split(' ')[0],
+    name: document.getElementById('prodName').value,
+    price: document.getElementById('prodPrice').value,
+    kw: document.getElementById('dmKeyword').value,
+    link: document.getElementById('affLink').value
+  });
+  localStorage.setItem('captain_campaigns', JSON.stringify(list));
+  renderCampaigns();
+  showToast('캠페인 장부에 저장되었습니다!');
+}
+
+function deleteCampaign(id) {
+  let list = JSON.parse(localStorage.getItem('captain_campaigns') || '[]');
+  list = list.filter(x => x.id !== id);
+  localStorage.setItem('captain_campaigns', JSON.stringify(list));
+  renderCampaigns();
+}
+
+function renderCampaigns() {
+  const list = JSON.parse(localStorage.getItem('captain_campaigns') || '[]');
+  const tbody = document.getElementById('campaignTbody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:24px;">아직 저장된 캠페인이 없습니다. 1번 탭에서 제작 후 [캠페인 장부에 저장]을 눌러보세요!</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(x => `
+    <tr>
+      <td>${x.date}</td>
+      <td>${x.cat}</td>
+      <td><strong>${x.name}</strong></td>
+      <td style="color:#fbbf24; font-weight:700;">${x.price}</td>
+      <td><code>${x.kw}</code></td>
+      <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><a href="${x.link}" target="_blank" style="color:#60a5fa;">${x.link}</a></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="deleteCampaign(${x.id})">삭제</button></td>
+    </tr>
+  `).join('');
+}
+
+// Init
+renderAll();
+generateCopyLocal();
+calcSim();
+loadRoutine();
+renderCampaigns();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
